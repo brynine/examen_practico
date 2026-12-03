@@ -47,7 +47,7 @@ Ejemplo de solicitud:
 }
 ```
 
-## 9. Consultar el estado de los servicios
+## Consultar el estado de los servicios
 
 Entrada:
 
@@ -55,7 +55,7 @@ Entrada:
 http://localhost:8000/salud
 ```
 
-## 10. Detener la aplicación
+## Detener la aplicación
 
 Para detener y eliminar los contenedores y la red:
 
@@ -69,7 +69,7 @@ Para volver a ejecutar la aplicación:
 docker compose up --build -d
 ```
 
-## 11. Análisis: problema de utilizar localhost
+## Análisis: problema de utilizar localhost
 
 Si el servicio entrada intenta conectarse a `localhost` para llamar a procesador, la comunicación puede fallar porque cada contenedor tiene su propio entorno de red.
 
@@ -83,6 +83,6 @@ La solución que pienso yo es utilizar el nombre del servicio definido en docker
 http://procesador:8001
 ```
 
-## 12. Conclusión
+## Conclusión
 
 Aunque tuve algunos problemas con la ejecucion desarrolle una aplicacion distribuida con dos servicios http separados. El servicio de entrada recibe las solicitudes de los clientes y da el calculo al otro servicio que es el procesador mediante la red interna de docker.
