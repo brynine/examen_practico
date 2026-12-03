@@ -1,0 +1,29 @@
+services:
+
+  entrada:
+    build:
+      context: .
+      dockerfile: entrada/Dockerfile
+    container_name: servicio-entrada
+    ports:
+      - "8000:8000"
+    environment:
+      PROCESADOR_URL: http://procesador:8001
+    depends_on:
+      - procesador
+    networks:
+      - red-interna
+
+  procesador:
+    build:
+      context: .
+      dockerfile: procesador/Dockerfile
+    container_name: servicio-procesador
+    expose:
+      - "8001"
+    networks:
+      - red-interna
+
+networks:
+  red-interna:
+    driver: bridge
