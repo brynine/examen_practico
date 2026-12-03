@@ -10,7 +10,7 @@ docker compose up --build
 
 Este comando construye las imágenes y levanta ambos servicios.
 
-Para ejecutar los contenedores en segundo plano:
+ejecutar los contenedores en segundo plano:
 
 ```bash
 docker compose up --build -d
@@ -47,31 +47,6 @@ Ejemplo de solicitud:
 }
 ```
 
-
-### Repetir la prueba con otros valores
-
-Se pueden cambiar los valores del JSON.
-
-Por ejemplo:
-
-```powershell
-Invoke-RestMethod `
-  -Uri "http://localhost:8000/subtotal" `
-  -Method POST `
-  -ContentType "application/json" `
-  -Body '{"cantidad":5,"precio_unitario":10}'
-```
-
-Resultado esperado:
-
-```json
-{
-  "cantidad": 5,
-  "precio_unitario": 10,
-  "subtotal": 50
-}
-```
-
 ## 9. Consultar el estado de los servicios
 
 Entrada:
@@ -96,22 +71,18 @@ docker compose up --build -d
 
 ## 11. Análisis: problema de utilizar localhost
 
-Si el servicio Entrada intenta conectarse a `localhost` para llamar a Procesador, la comunicación puede fallar porque cada contenedor tiene su propio entorno de red.
+Si el servicio entrada intenta conectarse a `localhost` para llamar a procesador, la comunicación puede fallar porque cada contenedor tiene su propio entorno de red.
 
-Dentro del contenedor Entrada, `localhost` representa al propio contenedor Entrada, no al contenedor Procesador.
+Dentro del contenedor entrada, `localhost` representa al propio contenedor entrada, no al contenedor Procesador.
 
-Por tanto, si Entrada intenta acceder a `http://localhost:8001`, buscará el servicio en su propio contenedor.
+Por lo tanto, si entrada intenta acceder a `http://localhost:8001`, buscará el servicio en su propio contenedor.
 
-La solución es utilizar el nombre del servicio definido en Docker Compose como dirección de comunicación:
+La solución que pienso yo es utilizar el nombre del servicio definido en docker compose como dirección de comunicación:
 
 ```text
 http://procesador:8001
 ```
 
-Docker Compose proporciona resolución de nombres entre los contenedores conectados a la misma red. De esta manera, Entrada puede encontrar a Procesador sin necesitar publicar su puerto en el computador.
-
 ## 12. Conclusión
 
-Se desarrolló una aplicación distribuida mínima con dos servicios HTTP independientes. El servicio Entrada recibe las solicitudes de los clientes y delega el cálculo al servicio Procesador mediante la red interna de Docker Compose.
-
-La solución permite ejecutar ambos servicios mediante un solo comando, mantener aislado el servicio interno y obtener correctamente el subtotal de un pedido.
+Aunque tuve algunos problemas con la ejecucion desarrolle una aplicacion distribuida con dos servicios http separados. El servicio de entrada recibe las solicitudes de los clientes y da el calculo al otro servicio que es el procesador mediante la red interna de docker.
